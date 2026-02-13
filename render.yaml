@@ -2,7 +2,7 @@ services:
   - type: web
     name: bkc-student-portal
     runtime: docker
-    plan: starter
+    plan: free
     autoDeploy: true
     envVars:
       - key: NODE_ENV
@@ -11,11 +11,3 @@ services:
         value: "5500"
       - key: JWT_SECRET
         generateValue: true
-      - key: DATA_DIR
-        value: /persist/data
-      - key: UPLOAD_DIR
-        value: /persist/uploads
-    disk:
-      name: bkc-portal-disk
-      mountPath: /persist
-      sizeGB: 1

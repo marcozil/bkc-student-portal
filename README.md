@@ -31,15 +31,14 @@ Files included for deployment:
 Steps:
 1. Push `student-portal` to GitHub.
 2. In Render, create a new **Blueprint** and select the repo.
-3. Render will use `render.yaml` to create:
-   - Web service (`bkc-student-portal`)
-   - Persistent disk (`/persist`) for SQLite + uploads
+3. Render will use `render.yaml` to create a free web service (`bkc-student-portal`).
 4. After deploy, open your Render URL and share it.
 
 Notes:
 - `JWT_SECRET` is generated automatically by `render.yaml`.
-- Data persists on disk via `DATA_DIR=/persist/data` and `UPLOAD_DIR=/persist/uploads`.
-- Use a paid plan for true always-on behavior.
+- Free plan sleeps when idle, so first request may be slow.
+- Free plan storage is ephemeral: uploaded files and SQLite data can reset on redeploy/restart.
+- Use paid plan + persistent disk for true always-on behavior and durable data.
 
 ### Health Check
 
