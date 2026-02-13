@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BKC Student Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a"></div>
+    <div class="bg-shape shape-b"></div>
+
+    <main class="layout">
+      <section class="panel auth" id="loginPanel">
+        <p class="eyebrow">BKC Student Portal</p>
+        <h1>Welcome back</h1>
+        <div class="auth-tabs">
+          <button id="showLoginBtn" class="ghost" type="button">Login</button>
+          <button id="showRegisterBtn" class="ghost" type="button">Register</button>
+        </div>
+
+        <form id="loginForm" class="stack">
+          <label>
+            Email
+            <input type="email" id="email" placeholder="you@school.edu" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required />
+          </label>
+          <button type="submit">Sign In</button>
+        </form>
+        <p id="authError" class="warning hidden"></p>
+        <button id="toggleForgotBtn" class="ghost" type="button">Forgot Password?</button>
+
+        <form id="forgotForm" class="stack hidden">
+          <h3>Recover Password</h3>
+          <label>
+            Account Email
+            <input type="email" id="forgotEmail" placeholder="you@example.com" />
+          </label>
+          <button type="button" id="requestResetCodeBtn">Get Reset Code</button>
+          <p id="forgotCodeMsg" class="subtext"></p>
+
+          <label>
+            Reset Code
+            <input type="text" id="resetCode" placeholder="6-digit code" />
+          </label>
+          <label>
+            New Password
+            <input type="password" id="resetNewPassword" placeholder="At least 6 characters" />
+          </label>
+          <button type="button" id="resetPasswordBtn">Reset Password</button>
+          <p id="resetPasswordMsg" class="subtext"></p>
+        </form>
+
+        <form id="registerForm" class="stack hidden">
+          <label>
+            Full Name
+            <input type="text" id="registerName" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="registerEmail" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="registerPassword" placeholder="At least 6 characters" required />
+          </label>
+          <label>
+            Course
+            <select id="registerCourse" required></select>
+          </label>
+          <label>
+            Level
+            <select id="registerLevel" required>
+              <option value="Certificate">Certificate</option>
+              <option value="Diploma">Diploma</option>
+            </select>
+          </label>
+          <button type="submit">Register as Student</button>
+        </form>
+        <p id="registerMsg" class="subtext hidden"></p>
+
+        <div class="social-links">
+          <a id="websiteLinkAuth" class="ghost-link" href="#" target="_blank" rel="noreferrer">Website</a>
+          <a id="facebookLinkAuth" class="ghost-link" href="#" target="_blank" rel="noreferrer">Facebook</a>
+          <a id="instagramLinkAuth" class="ghost-link" href="#" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </section>
+
+      <section class="portal hidden" id="portalPanel">
+        <header class="topbar panel">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h2 id="userName"></h2>
+            <p class="subtext" id="userRole"></p>
+          </div>
+          <button id="logoutBtn" class="ghost">Log Out</button>
+        </header>
+
+        <section class="panel social-links">
+          <a id="websiteLinkDash" class="ghost-link" href="#" target="_blank" rel="noreferrer">Website</a>
+          <a id="facebookLinkDash" class="ghost-link" href="#" target="_blank" rel="noreferrer">Facebook</a>
+          <a id="instagramLinkDash" class="ghost-link" href="#" target="_blank" rel="noreferrer">Instagram</a>
+        </section>
+
+        <section class="grid">
+          <article class="panel">
+            <h3>Courses</h3>
+            <div id="courses" class="stack"></div>
+          </article>
+
+          <article class="panel">
+            <h3>Assignments</h3>
+            <div id="assignments" class="stack"></div>
+          </article>
+
+          <article class="panel full" id="examsPanel">
+            <h3>Exams</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Exam</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="examsTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel full hidden" id="createExamPanel">
+            <h3>Create Exam</h3>
+            <form id="createExamForm" class="stack inline-form">
+              <label>
+                Course
+                <select id="examCourse"></select>
+              </label>
+              <label>
+                Title
+                <input id="examTitle" required />
+              </label>
+              <label>
+                Date
+                <input id="examDate" type="date" required />
+              </label>
+              <label>
+                Description
+                <input id="examDescription" />
+              </label>
+              <button type="submit">Post Exam</button>
+            </form>
+            <p id="createExamMsg" class="subtext"></p>
+          </article>
+
+          <article class="panel full hidden" id="publishExamResultPanel">
+            <h3>Publish Exam Result</h3>
+            <form id="publishExamResultForm" class="stack inline-form">
+              <label>
+                Exam
+                <select id="resultExam"></select>
+              </label>
+              <label>
+                Student
+                <select id="resultStudent"></select>
+              </label>
+              <label>
+                Score
+                <input id="resultScore" type="number" min="0" max="100" step="0.1" required />
+              </label>
+              <label>
+                Remarks
+                <input id="resultRemarks" />
+              </label>
+              <button type="submit">Publish Result</button>
+            </form>
+            <p id="publishResultMsg" class="subtext"></p>
+          </article>
+
+          <article class="panel full" id="studentExamResultsPanel">
+            <h3>My Exam Results</h3>
+            <div class="stack inline-form">
+              <button type="button" id="printResultSlipBtn" class="ghost">Print Result Slip</button>
+              <button type="button" id="downloadResultSlipPdfBtn" class="ghost">Download Result Slip PDF</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Exam</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="studentExamResultsTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel full hidden" id="createAssignmentPanel">
+            <h3>Create Assignment</h3>
+            <form id="createAssignmentForm" class="stack">
+              <label>
+                Course
+                <select id="assignmentCourse"></select>
+              </label>
+              <label>
+                Title
+                <input id="assignmentTitle" required />
+              </label>
+              <label>
+                Description
+                <textarea id="assignmentDescription" rows="3" required></textarea>
+              </label>
+              <label>
+                Due Date
+                <input id="assignmentDueDate" type="date" required />
+              </label>
+              <button type="submit">Create</button>
+              <p id="assignmentCreateMsg" class="subtext"></p>
+            </form>
+          </article>
+
+          <article class="panel full hidden" id="submitAssignmentPanel">
+            <h3>Submit Assignment</h3>
+            <form id="submissionForm" class="stack">
+              <label>
+                Assignment
+                <select id="submissionAssignment"></select>
+              </label>
+              <label>
+                Submission Content
+                <textarea id="submissionContent" rows="4"></textarea>
+              </label>
+              <label>
+                Photos (optional, up to 6)
+                <input id="submissionPhoto" type="file" accept="image/*" multiple />
+              </label>
+              <button type="submit">Submit</button>
+              <p id="submissionMsg" class="subtext"></p>
+            </form>
+          </article>
+
+          <article class="panel full hidden" id="submissionsPanel">
+            <h3>Assignment Submissions</h3>
+            <div class="stack">
+              <label>
+                Assignment
+                <select id="reviewAssignment"></select>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Submitted At</th>
+                    <th>Content</th>
+                    <th>Attachment</th>
+                    <th>Grade</th>
+                  </tr>
+                </thead>
+                <tbody id="submissionsTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel full hidden" id="gradeSubmissionPanel">
+            <h3>Grade Submission</h3>
+            <form id="gradeForm" class="stack">
+              <label>
+                Submission
+                <select id="gradeSubmissionId"></select>
+              </label>
+              <label>
+                Grade (0-100)
+                <input id="gradeValue" type="number" min="0" max="100" step="0.1" required />
+              </label>
+              <label>
+                Feedback
+                <textarea id="gradeFeedback" rows="3"></textarea>
+              </label>
+              <button type="submit">Save Grade</button>
+              <p id="gradeMsg" class="subtext"></p>
+            </form>
+          </article>
+
+          <article class="panel full" id="gradesPanel">
+            <h3>Grades</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Assignment</th>
+                    <th>Student</th>
+                    <th>Grade</th>
+                    <th>Feedback</th>
+                    <th>Graded At</th>
+                  </tr>
+                </thead>
+                <tbody id="gradesTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel full" id="studentFeesPanel">
+            <h3>My Course and Level</h3>
+            <form id="studentProfileForm" class="stack inline-form">
+              <label>
+                Course
+                <select id="studentProfileCourse"></select>
+              </label>
+              <label>
+                Level
+                <select id="studentProfileLevel">
+                  <option value="Certificate">Certificate</option>
+                  <option value="Diploma">Diploma</option>
+                </select>
+              </label>
+              <button type="submit">Save Profile</button>
+            </form>
+            <p id="studentProfileMsg" class="subtext"></p>
+
+            <h3>Fees and Balance</h3>
+            <p class="subtext" id="studentFeesSummary"></p>
+            <form id="studentProofForm" class="stack">
+              <label>
+                Payment Message
+                <textarea id="studentProofMessage" rows="3" placeholder="I paid via bank transfer on Friday..." required></textarea>
+              </label>
+              <label>
+                Claimed Amount (optional)
+                <input id="studentProofAmount" type="number" min="1" step="0.01" />
+              </label>
+              <label>
+                Payment Proof Image
+                <input id="studentProofImage" type="file" accept="image/*" required />
+              </label>
+              <button type="submit">Submit Payment Proof</button>
+            </form>
+            <p id="studentProofMsg" class="subtext"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="studentFeesTable"></tbody>
+              </table>
+            </div>
+            <h3>My Payment Proofs</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Message</th>
+                    <th>Claimed Amount</th>
+                    <th>Proof</th>
+                    <th>Status</th>
+                    <th>Admin Note</th>
+                  </tr>
+                </thead>
+                <tbody id="studentProofsTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel full hidden" id="adminPanel">
+            <h3>Admin Management</h3>
+            <div class="grid">
+              <div class="panel">
+                <h3>Create User</h3>
+                <form id="adminCreateUserForm" class="stack">
+                  <label>
+                    Name
+                    <input id="adminUserName" required />
+                  </label>
+                  <label>
+                    Email
+                    <input id="adminUserEmail" type="email" required />
+                  </label>
+                  <label>
+                    Password
+                    <input id="adminUserPassword" type="text" required />
+                  </label>
+                  <label>
+                    Role
+                    <select id="adminUserRole">
+                      <option value="student">student</option>
+                      <option value="teacher">teacher</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </label>
+                  <label>
+                    Course (student only)
+                    <select id="adminUserCourse"></select>
+                  </label>
+                  <label>
+                    Level (student only)
+                    <select id="adminUserLevel">
+                      <option value="Certificate">Certificate</option>
+                      <option value="Diploma">Diploma</option>
+                    </select>
+                  </label>
+                  <button type="submit">Create User</button>
+                  <p id="adminUserMsg" class="subtext"></p>
+                </form>
+              </div>
+
+              <div class="panel">
+                <h3>Create Course</h3>
+                <form id="adminCreateCourseForm" class="stack">
+                  <label>
+                    Course Name
+                    <input id="adminCourseName" required />
+                  </label>
+                  <label>
+                    Teacher
+                    <select id="adminCourseTeacher"></select>
+                  </label>
+                  <button type="submit">Create Course</button>
+                  <p id="adminCourseMsg" class="subtext"></p>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Enroll Student</h3>
+              <form id="adminEnrollForm" class="stack inline-form">
+                <label>
+                  Student
+                  <select id="adminEnrollStudent"></select>
+                </label>
+                <label>
+                  Course
+                  <select id="adminEnrollCourse"></select>
+                </label>
+                <button type="submit">Enroll</button>
+              </form>
+              <p id="adminEnrollMsg" class="subtext"></p>
+            </div>
+
+            <div class="panel">
+              <h3>Fees Management</h3>
+              <form id="adminFeeChargeForm" class="stack inline-form">
+                <label>
+                  Student
+                  <select id="adminFeeStudentCharge"></select>
+                </label>
+                <label>
+                  Charge Amount
+                  <input id="adminFeeChargeAmount" type="number" min="1" step="0.01" />
+                </label>
+                <label>
+                  Description
+                  <input id="adminFeeChargeDescription" placeholder="e.g. Tuition Term 1" />
+                </label>
+                <button type="submit">Add Charge</button>
+              </form>
+              <p id="adminFeeChargeMsg" class="subtext"></p>
+
+              <form id="adminFeePaymentForm" class="stack inline-form">
+                <label>
+                  Student
+                  <select id="adminFeeStudentPayment"></select>
+                </label>
+                <label>
+                  Payment Amount
+                  <input id="adminFeePaymentAmount" type="number" min="1" step="0.01" />
+                </label>
+                <label>
+                  Description
+                  <input id="adminFeePaymentDescription" placeholder="e.g. Bank transfer" />
+                </label>
+                <button type="submit">Record Payment</button>
+              </form>
+              <p id="adminFeePaymentMsg" class="subtext"></p>
+            </div>
+
+            <div class="panel">
+              <h3>Payment Proof Review</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Student</th>
+                      <th>Message</th>
+                      <th>Claimed</th>
+                      <th>Proof</th>
+                      <th>Status</th>
+                      <th>Submitted</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminFeeProofsTable"></tbody>
+                </table>
+              </div>
+              <form id="adminProofReviewForm" class="stack inline-form">
+                <label>
+                  Proof
+                  <select id="adminProofId"></select>
+                </label>
+                <label>
+                  Decision
+                  <select id="adminProofDecision">
+                    <option value="approved">approved</option>
+                    <option value="rejected">rejected</option>
+                  </select>
+                </label>
+                <label>
+                  Approved Amount
+                  <input id="adminProofApprovedAmount" type="number" min="1" step="0.01" />
+                </label>
+                <label>
+                  Note
+                  <input id="adminProofNote" placeholder="Optional note for student" />
+                </label>
+                <button type="submit">Review Proof</button>
+              </form>
+              <p id="adminProofReviewMsg" class="subtext"></p>
+            </div>
+
+            <div class="panel">
+              <h3>Fees Overview</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Email</th>
+                      <th>Total School Fees</th>
+                      <th>Total Payments</th>
+                      <th>Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminFeesOverviewTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Student Fee Ledger</h3>
+              <form id="adminFeeLedgerForm" class="stack inline-form">
+                <label>
+                  Student
+                  <select id="adminFeeLedgerStudent"></select>
+                </label>
+                <button type="submit">Load Ledger</button>
+              </form>
+              <p id="adminFeeLedgerSummary" class="subtext"></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminFeeLedgerTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Users</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Course</th>
+                      <th>Level</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Edit Student Course/Level</h3>
+              <form id="adminEditStudentForm" class="stack inline-form">
+                <label>
+                  Student
+                  <select id="adminEditStudentId"></select>
+                </label>
+                <label>
+                  Course
+                  <select id="adminEditStudentCourse"></select>
+                </label>
+                <label>
+                  Level
+                  <select id="adminEditStudentLevel">
+                    <option value="Certificate">Certificate</option>
+                    <option value="Diploma">Diploma</option>
+                  </select>
+                </label>
+                <button type="submit">Update Student</button>
+              </form>
+              <p id="adminEditStudentMsg" class="subtext"></p>
+            </div>
+
+            <div class="panel">
+              <h3>Courses</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Course</th>
+                      <th>Teacher</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminCoursesTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Enrollments</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Student</th>
+                      <th>Email</th>
+                      <th>Course</th>
+                      <th>Teacher</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminEnrollmentsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel full">
+            <h3>Attendance</h3>
+            <div class="hidden" id="attendanceRecordBox">
+              <form id="attendanceForm" class="stack inline-form">
+                <label>
+                  Course
+                  <select id="attendanceCourse"></select>
+                </label>
+                <label>
+                  Student
+                  <select id="attendanceStudent"></select>
+                </label>
+                <label>
+                  Date
+                  <input type="date" id="attendanceDate" required />
+                </label>
+                <label>
+                  Status
+                  <select id="attendanceStatus">
+                    <option value="present">present</option>
+                    <option value="absent">absent</option>
+                    <option value="late">late</option>
+                    <option value="excused">excused</option>
+                  </select>
+                </label>
+                <button type="submit">Record</button>
+              </form>
+              <p id="attendanceMsg" class="subtext"></p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Student</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
